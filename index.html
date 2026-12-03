@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Common Ground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#F5F0EA;color:#171513;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+:focus-visible{outline:2px solid #E87559;outline-offset:3px}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{opacity:0;animation:up 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:1500;stroke-dashoffset:1500;animation:d 2.8s .9s ease forwards}
+.nl{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.nl:hover,.nl.on{background-size:100% 1px}
+select option{color:#171513}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const M=[
+{n:'Aarav Mehta',r:'Final year, Computer Science',s:['Web','Careers'],g:'Landing a first frontend internship',bg:'#3f6a7a',fg:'#e9e1d3'},
+{n:'Riya Sharma',r:'Alumna, Data Analyst',s:['Data','Careers'],g:'Moving from classroom to analytics work',bg:'#d9503c',fg:'#1b1b1b'},
+{n:'Kabir Singh',r:'Final year, Information Technology',s:['Cloud','Web'],g:'Deploying your first project online',bg:'#8aa99b',fg:'#f2ede4'},
+{n:'Meera Nair',r:'Alumna, Product Designer',s:['Design','Careers'],g:'Building a portfolio that gets replies',bg:'#c9b79c',fg:'#3a3a3a'},
+{n:'Dev Malhotra',r:'Third year, Computer Science',s:['Web','Data'],g:'Choosing between JavaScript and Python',bg:'#a7b8d1',fg:'#2b3a52'},
+{n:'Ananya Rao',r:'Alumna, Software Engineer',s:['Careers','Cloud'],g:'Preparing for campus placements',bg:'#6b4a45',fg:'#efe6da'}];
+const P=[
+{n:'Tanvi Joshi',s:['React','UI Design'],l:'Intermediate',i:'Education tech',bg:'#d9503c',fg:'#1b1b1b'},
+{n:'Rohan Das',s:['Node','MongoDB'],l:'Advanced',i:'Fintech',bg:'#3f6a7a',fg:'#e9e1d3'},
+{n:'Priya Iyer',s:['Python','ML'],l:'Intermediate',i:'Healthcare',bg:'#8aa99b',fg:'#f2ede4'},
+{n:'Karan Bhatia',s:['React','Node'],l:'Beginner',i:'Climate and civic tech',bg:'#c9b79c',fg:'#3a3a3a'},
+{n:'Neha Kapoor',s:['UI Design'],l:'Advanced',i:'Social impact',bg:'#a7b8d1',fg:'#2b3a52'},
+{n:'Vikram Sethi',s:['Python','Node'],l:'Beginner',i:'Games',bg:'#6b4a45',fg:'#efe6da'}];
+const stages=['Reported','In progress','Resolved'];
+
+function Art(p){return /^(Aarav|Kabir|Dev|Rohan|Karan|Vikram)/.test(p.m.n)?html`<${Boy} ...${p}/>`:html`<${ArtG} ...${p}/>`}
+function Boy({m,cls=''}){
+ const h=[...m.n].reduce((a,c)=>a+c.charCodeAt(0),0),
+ sk=['#dca182','#e8b697','#c88b6d','#a8704f','#f0c8a8'][h%5],
+ hr=['#1d0f1f','#2b1a14','#111','#3b2416'][h%4],
+ bg=['#f6e4d8','#f3e0d2','#e6e0ea','#e0e6da','#f4e6dc','#ecdccf'][h%6],st=h%3;
+ return html`<div className=${'overflow-hidden '+cls}><svg viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice" className="block w-full h-full transition duration-[900ms] ease-out group-hover:scale-110">
+ <rect width="90" height="120" fill=${bg}/>
+ <path d="M0 120C2 92 22 82 45 82S88 92 90 120Z" fill=${m.bg}/>
+ <rect x="36" y="62" width="18" height="26" rx="8" fill=${sk}/>
+ <path d="M36 84L45 95L54 84Z" fill=${sk}/><path d="M33 84L45 99L57 84" fill="none" stroke="#fff" strokeWidth="1.2" opacity=".5"/>
+ <ellipse cx="29" cy="52" rx="2.4" ry="3.6" fill=${sk}/><ellipse cx="61" cy="52" rx="2.4" ry="3.6" fill=${sk}/>
+ <path d="M29 46C29 34 37 28 45 28S61 34 61 46C61 58 55 70 45 71S29 58 29 46Z" fill=${sk}/>
+ ${st===0&&html`<path d="M28 48C25 26 38 19 47 19C62 19 66 32 62 48C61 40 58 34 50 31C42 33 34 36 28 48Z" fill=${hr}/>`}
+ ${st===1&&html`<g fill=${hr}><circle cx="33" cy="30" r="7"/><circle cx="45" cy="25" r="9"/><circle cx="57" cy="30" r="7"/><circle cx="29" cy="39" r="5"/><circle cx="61" cy="39" r="5"/></g>`}
+ ${st===2&&html`<path d="M28 46C27 28 38 23 45 23S63 28 62 46C59 37 53 32 45 32S31 37 28 46Z" fill=${hr}/>`}
+ <circle cx="34.5" cy="58" r="3.4" fill="#e98a7e" opacity=".2"/><circle cx="55.5" cy="58" r="3.4" fill="#e98a7e" opacity=".2"/>
+ <ellipse cx="38" cy="50" rx="4.2" ry="3" fill="#fff"/><ellipse cx="52" cy="50" rx="4.2" ry="3" fill="#fff"/>
+ <circle cx="38.3" cy="50.3" r="2.7" fill="#2a1712"/><circle cx="51.7" cy="50.3" r="2.7" fill="#2a1712"/>
+ <circle cx="39.2" cy="49.4" r=".9" fill="#fff"/><circle cx="52.6" cy="49.4" r=".9" fill="#fff"/>
+ <path d="M33.5 49Q38 46 42.5 49M47.5 49Q52 46 56.5 49" fill="none" stroke="#140b0c" strokeWidth="1" strokeLinecap="round"/>
+ <path d="M33.5 43.5L42.5 43M47.5 43L56.5 43.5" fill="none" stroke=${hr} strokeWidth="1.7" strokeLinecap="round"/>
+ ${st===1&&html`<g fill="none" stroke="#2a1712" strokeWidth="1"><circle cx="38" cy="50" r="5.8"/><circle cx="52" cy="50" r="5.8"/><path d="M43.8 49.5Q45 48.5 46.2 49.5"/></g>`}
+ <path d="M45 52Q43.2 58 46.2 59" fill="none" stroke="#a8604a" strokeWidth=".9" opacity=".7" strokeLinecap="round"/>
+ <path d="M40.5 63Q45 66.5 49.5 63" fill="none" stroke="#a8604a" strokeWidth="1.3" strokeLinecap="round"/>
+ </svg></div>`}
+function ArtG({m,cls=''}){
+ const h=[...m.n].reduce((a,c)=>a+c.charCodeAt(0),0),
+ sk=['#dca182','#e8b697','#c88b6d','#a8704f','#f0c8a8'][h%5],
+ hr=['#1d0f1f','#2b1a14','#3b2416','#111','#4a2c1a'][(h>>1)%5],
+ bg=['#f6e4d8','#f3e0d2','#f1d9cf','#efe3d3','#f4e6dc','#ecdccf'][h%6],
+ back=['M45 11C22 11 13 33 16 56C17 66 11 75 13 85C22 90 27 81 28 72L62 72C63 81 68 90 77 85C79 75 73 66 74 56C77 33 68 11 45 11Z','M45 11C22 11 14 32 17 54L12 104H78L73 54C76 32 68 11 45 11Z','M45 12C24 12 16 32 18 54C19 64 16 70 12 74C20 80 27 76 29 68L61 68C63 76 70 80 78 74C74 70 71 64 72 54C74 32 66 12 45 12Z'][h%3];
+ return html`<div className=${'overflow-hidden '+cls}><svg viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice" className="block w-full h-full transition duration-[900ms] ease-out group-hover:scale-110">
+ <rect width="90" height="120" fill=${bg}/><path d=${back} fill=${hr}/>
+ <path d="M2 120C4 94 24 84 45 84S86 94 88 120Z" fill=${m.bg}/>
+ <rect x="37" y="62" width="16" height="26" rx="7" fill=${sk}/>
+ <path d="M35 84Q45 98 55 84Z" fill=${sk}/>
+ <ellipse cx="45" cy="70" rx="10" ry="4" fill="#8a4f38" opacity=".2"/>
+ <path d="M29 46C29 34 37 28 45 28S61 34 61 46C61 58 54 69 45 70S29 58 29 46Z" fill=${sk}/>
+ ${h%2===0&&html`<circle cx="29" cy="58" r="1.5" fill="#d9b45a"/>`}${h%2===0&&html`<circle cx="61" cy="58" r="1.5" fill="#d9b45a"/>`}
+ <path d="M28 50C26 28 40 21 47 21C61 21 66 34 62 52C62 44 58 36 50 32C46 38 36 42 28 50Z" fill=${hr}/>
+ <circle cx="34.5" cy="58" r="3.6" fill="#e98a7e" opacity=".38"/><circle cx="55.5" cy="58" r="3.6" fill="#e98a7e" opacity=".38"/>
+ <ellipse cx="38" cy="50" rx="4.8" ry="3.4" fill="#fff"/><ellipse cx="52" cy="50" rx="4.8" ry="3.4" fill="#fff"/>
+ <circle cx="38.3" cy="50.3" r="3.1" fill="#2a1712"/><circle cx="51.7" cy="50.3" r="3.1" fill="#2a1712"/>
+ <circle cx="39.4" cy="49.2" r="1.1" fill="#fff"/><circle cx="52.8" cy="49.2" r="1.1" fill="#fff"/>
+ <path d="M32.5 49.5Q38 44.5 43.5 49M46.5 49Q52 44.5 57.5 49.5" fill="none" stroke="#140b0c" strokeWidth="1.8" strokeLinecap="round"/>
+ <path d="M34.5 43.5Q38 41.5 42 43M48 43Q52 41.5 55.5 43.5" fill="none" stroke=${hr} strokeWidth="1.1" strokeLinecap="round"/>
+ <path d="M45 52Q43.2 58 46.2 59" fill="none" stroke="#a8604a" strokeWidth=".9" opacity=".7" strokeLinecap="round"/>
+ <path d="M40.5 62.5Q45 61 49.5 62.5Q45 67 40.5 62.5Z" fill="#c9695f"/>
+ </svg></div>`}
+function ArtV2({m,cls=''}){
+ const h=[...m.n].reduce((a,c)=>a+c.charCodeAt(0),0),
+ sk=['#e8b697','#d99d7b','#c2866a','#9b6446','#f0c8a8'][h%5],
+ hr=['#1b1410','#2b1a14','#3b2416','#111','#4a2c1a'][(h>>1)%5],
+ bg=['#f6e3d6','#eadfd1','#f1d9cf','#e0e6da','#e6e0ea','#f3e6c9'][h%6],
+ back=['M20 52C16 28 30 14 45 14S74 28 70 52C72 66 74 76 70 84C62 80 62 70 62 62L28 62C28 70 28 80 20 84C16 76 18 66 20 52Z','M20 50C16 26 30 14 45 14S74 26 70 50L75 102H15Z','M21 52C17 28 30 15 45 15S73 28 69 52C70 62 68 68 66 71L24 71C22 68 20 62 21 52Z'][h%3];
+ return html`<div className=${'overflow-hidden '+cls}><svg viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice" className="block w-full h-full transition duration-[900ms] ease-out group-hover:scale-110">
+ <rect width="90" height="120" fill=${bg}/><path d=${back} fill=${hr}/>
+ <path d="M4 120C6 92 26 82 45 82S84 92 86 120Z" fill=${m.bg}/>
+ <rect x="38" y="64" width="14" height="22" rx="6" fill=${sk}/>
+ <ellipse cx="45" cy="50" rx="15" ry="17" fill=${sk}/>
+ <path d="M28 50C26 26 44 22 49 23C60 24 64 36 62 50C60 40 54 34 46 33C38 34 31 40 28 50Z" fill=${hr}/>
+ <circle cx="35" cy="57" r="3.2" fill="#e98a7e" opacity=".35"/><circle cx="55" cy="57" r="3.2" fill="#e98a7e" opacity=".35"/>
+ <ellipse cx="38.5" cy="50" rx="4" ry="2.8" fill="#fff"/><ellipse cx="51.5" cy="50" rx="4" ry="2.8" fill="#fff"/>
+ <circle cx="38.5" cy="50" r="2.6" fill="#2a1712"/><circle cx="51.5" cy="50" r="2.6" fill="#2a1712"/>
+ <circle cx="39.3" cy="49.2" r=".8" fill="#fff"/><circle cx="52.3" cy="49.2" r=".8" fill="#fff"/>
+ <path d="M33.5 49Q38.5 45 43.5 49M46.5 49Q51.5 45 56.5 49" fill="none" stroke="#1b1410" strokeWidth="1.3" strokeLinecap="round"/>
+ <path d="M35 43.5Q38.5 42 42 43.5M48 43.5Q51.5 42 55 43.5" fill="none" stroke=${hr} strokeWidth=".9" strokeLinecap="round"/>
+ <path d="M45 52Q43.8 56 46 57" fill="none" stroke="#a8704f" strokeWidth=".8" opacity=".6" strokeLinecap="round"/>
+ <path d="M41.5 60.5Q45 59.5 48.5 60.5Q45 64.5 41.5 60.5Z" fill="#c4685e"/>
+ </svg></div>`}
+function ArtOld({m,cls=''}){const h=[...m.n].reduce((a,c)=>a+c.charCodeAt(0),0),sk=['#f1c9a5','#e0a780','#c68863','#8d5a3b','#f6d5bd'][h%5],hr=['#1b1410','#3b2416','#6b3f1f','#111','#8a5a2b'][(h>>1)%5],st=h%4;return html`<div className=${'overflow-hidden '+cls}><svg viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice" className="block w-full h-full transition duration-[900ms] ease-out group-hover:scale-110"><rect width="90" height="120" fill=${m.bg}/>${(st===1||st===3)&&html`<path d="M27 50C24 22 66 22 63 50L67 90H23Z" fill=${hr}/>`}<path d="M6 120C8 88 28 76 45 76S82 88 84 120Z" fill=${m.fg}/><rect x="39" y="60" width="12" height="18" rx="5" fill=${sk}/><circle cx="45" cy="48" r="16" fill=${sk}/>${st===3?html`<g fill=${hr}><circle cx="31" cy="38" r="8"/><circle cx="45" cy="31" r="9"/><circle cx="59" cy="38" r="8"/></g>`:html`<path d="M28 48C26 26 64 26 62 48C58 40 50 36 45 36S32 40 28 48Z" fill=${hr}/>`}${st===2&&html`<circle cx="45" cy="26" r="7" fill=${hr}/>`}${st===0&&html`<g transform="translate(46 55)" fill="#f4efe3" stroke="#d8cfbf" strokeWidth=".4">${[0,72,144,216,288].map(a=>html`<ellipse key=${a} cy="-6" rx="5" ry="8" transform=${'rotate('+a+')'}/>`)}<circle r="2.4" fill="#e3c56a" stroke="none"/></g>`}${st===1&&html`<circle cx="45" cy="47" r="10" fill="#E87559"/>`}${st===2&&html`<path d="M45 32A16 16 0 0 1 45 64Z" fill="#f4efe3"/>`}${st===3&&html`<path transform="translate(30 32) scale(.3)" d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z" fill="#E87559"/>`}</svg></div>`}
+
+function Reveal({children,className='',d=0}){
+ const r=useRef(),[on,set]=useState(false);
+ useEffect(()=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){set(true);o.disconnect()}},{threshold:.12});o.observe(r.current);return()=>o.disconnect()},[]);
+ return html`<div ref=${r} className=${className+' transition duration-[1100ms] ease-out '+(on?'opacity-100 translate-y-0':'opacity-0 translate-y-10')} style=${{transitionDelay:d+'ms'}}>${children}</div>`}
+
+function Words({text,className}){
+ const r=useRef(),[on,set]=useState(false);
+ useEffect(()=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){set(true);o.disconnect()}},{threshold:.3});o.observe(r.current);return()=>o.disconnect()},[]);
+ return html`<h2 ref=${r} className=${className}>${text.split(' ').map((w,i)=>html`<span key=${i} className=${'inline-block mr-[.22em] transition duration-700 '+(on?'opacity-100 translate-y-0':'opacity-20 translate-y-3')} style=${{transitionDelay:i*70+'ms'}}>${w}</span>`)}</h2>`}
+
+const Lbl=({children})=>html`<p className="text-[11px] uppercase tracking-[.2em] opacity-70 mb-6">${children}</p>`;
+const todayStr=new Date().toISOString().split('T')[0];
+
+function Form({fields,rules,onOk,btn,dark,preset}){
+ const[v,setV]=useState({}),[e,setE]=useState({});
+ useEffect(()=>{if(preset)setV(x=>({...x,...preset}))},[preset]);
+ const chk=k=>{const m=rules[k](v[k]||'');setE(x=>({...x,[k]:m}));return !m};
+ const cls='w-full bg-transparent border-b py-2 text-base normal-case tracking-normal outline-none rounded-none transition-colors focus:border-[#E87559] '+(dark?'border-white/40':'border-[#171513]/50');
+ return html`<form noValidate className="grid gap-7" onSubmit=${ev=>{ev.preventDefault();if(fields.map(f=>chk(f.k)).every(Boolean)){onOk(v);setV({});setE({})}}}>
+  ${fields.map(f=>{const p={value:v[f.k]||'',onChange:ev=>setV({...v,[f.k]:ev.target.value}),onBlur:()=>chk(f.k),className:cls,'aria-invalid':!!e[f.k],id:f.k};
+   return html`<label key=${f.k} className="grid gap-1 text-[11px] uppercase tracking-[.15em] opacity-90">${f.l}
+    ${f.t==='area'?html`<textarea rows="3" ...${p}/>`:f.t==='select'?html`<select ...${p}><option value="">Choose</option>${f.o.map(o=>html`<option key=${o}>${o}</option>`)}</select>`:html`<input type=${f.t} min=${f.t==='date'?todayStr:undefined} ...${p}/>`}
+    <span className="text-[#E87559] normal-case tracking-normal text-xs min-h-[1rem]">${e[f.k]}</span></label>`})}
+  <button className=${'justify-self-start px-9 py-3.5 text-sm transition-colors hover:bg-[#E87559] hover:text-white '+(dark?'bg-[#F5F0EA] text-[#171513]':'bg-[#171513] text-[#F5F0EA]')}>${btn}</button>
+ </form>`}
+
+function Nav(){return html`<header className="fixed inset-x-0 top-0 z-20 flex justify-between items-center px-[5vw] pb-5 text-white mix-blend-difference flex-wrap gap-y-2" style=${{paddingTop:'calc(1.25rem + env(safe-area-inset-top,0px))'}}>
+ <a href="#top" className="serif text-xl md:text-2xl font-normal">Common Ground.</a>
+ <nav className="flex gap-4 md:gap-8 text-xs">${[['Mentors','mentors'],['Teammates','teammates'],['Report','civic'],['Book','book'],['Deadlines','deadlines'],['Risk','risk']].map(([t,i])=>html`<a key=${i} href=${'#'+i} className="nl pb-0.5">${t}</a>`)}</nav></header>`}
+
+const pos=[[5,12,9,10],[21,7,7,16],[43,4,8,8],[66,6,7,14],[83,10,9,10],[3,56,8,16],[15,76,9,8],[36,82,7,14],[60,80,9,10],[79,68,8,16],[89,42,6,8]];
+function Hero(){
+ const r=useRef();
+ const mv=e=>{const el=r.current;el.style.setProperty('--mx',e.clientX/innerWidth-.5);el.style.setProperty('--my',e.clientY/innerHeight-.5)};
+ return html`<section id="top" ref=${r} onMouseMove=${mv} className="relative h-screen min-h-[600px] overflow-hidden grid place-items-center">
+  <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path className="draw" d="M120 430C180 380 220 480 300 445S420 380 480 470 610 530 700 420 850 360 900 400" fill="none" stroke="#E87559" strokeWidth="2" vectorEffect="non-scaling-stroke"/></svg>
+  ${pos.map((p,i)=>html`<div key=${i} className=${'rise absolute '+(i>6?'hidden md:block':'')} style=${{left:p[0]+'%',top:p[1]+'%',width:p[2]+'vw',minWidth:'64px',animationDelay:(.2+i*.12)+'s'}}>
+   <div className="group" style=${{transform:`translate(calc(var(--mx,0)*${-p[3]*3}px),calc(var(--my,0)*${-p[3]*3}px))`,transition:'transform .4s ease-out'}}><${Art} m=${M[i%6]} cls="aspect-[3/4]"/></div></div>`)}
+  <div className="relative z-10 text-center px-[6vw]">
+   <h1 className="serif text-[clamp(48px,9.5vw,150px)] leading-[.92] rise" style=${{animationDelay:'.3s'}}>Find your people.<br/><i>Build</i> something<br/>that matters</h1>
+   <p className="rise mt-7 text-[11px] uppercase tracking-[.2em] opacity-70" style=${{animationDelay:'1s'}}>Mentors, teammates, a civic desk and a deadline planner in one place</p></div>
+ </section>`}
+
+function About(){return html`<section className="bg-[#080808] text-[#F5F0EA] px-[5vw] py-[20vh]"><div className="max-w-6xl mx-auto md:pl-[12vw]">
+ <${Lbl}>About<//>
+ <${Words} text="A space where juniors, seniors and neighbours learn from each other" className="serif text-[clamp(40px,6.5vw,96px)] leading-[1]"/>
+ <div className="grid md:grid-cols-2 gap-10 mt-14 max-w-2xl text-[13px] text-[#a39d93]">
+  <p>Seniors share how they found their first internship and picked a stack. Pick a mentor whose skills match what you want to learn.</p>
+  <p>Looking for a hackathon team, or a pothole that needs reporting? The same page lets you do both, and follow what happens next. Juggling coursework too? DeadlineClash shows which days your deadlines pile up.</p></div></div></section>`}
+
+function Mentors({onBook}){
+ const[f,setF]=useState('All'),[q,setQ]=useState('');
+ const list=M.filter(m=>(f==='All'||m.s.includes(f))&&(m.n+' '+m.g).toLowerCase().includes(q.trim().toLowerCase()));
+ return html`<section id="mentors" className="px-[5vw] py-[18vh]">
+  <${Reveal}><${Lbl}>01, Mentors<//><h2 className="serif text-[clamp(56px,12vw,190px)] leading-[.88]">Meet your<br/><i className="text-[#E87559] md:ml-[14vw]">mentors</i></h2><//>
+  <div className="flex flex-wrap items-center gap-x-7 gap-y-3 mt-16 text-sm">
+   ${['All','Web','Data','Design','Cloud','Careers'].map(s=>html`<button key=${s} aria-pressed=${f===s} onClick=${()=>setF(s)} className=${'nl pb-0.5 '+(f===s?'on':'opacity-60')}>${s}</button>`)}
+   <input value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search name or goal" aria-label="Search mentors" className="md:ml-auto bg-transparent border-b border-[#171513]/50 py-1 outline-none min-w-[220px] focus:border-[#E87559]"/></div>
+  <div className="mt-10" aria-live="polite">${list.length?list.map((m,i)=>html`<${Reveal} key=${m.n} className="group grid md:grid-cols-12 gap-5 items-end border-t border-[#171513]/20 py-8">
+    <div className=${'md:col-span-2 '+(i%2?'md:col-start-10 md:order-3':'md:col-start-1')}><${Art} m=${m} cls="aspect-[3/4]"/></div>
+    <div className=${'md:col-span-5 '+(i%2?'md:col-start-2 md:order-1':'md:col-start-4')}><h3 className="serif text-[clamp(34px,4.5vw,64px)] leading-none">${m.n}</h3><p className="text-[11px] uppercase tracking-[.15em] mt-3 opacity-70">${m.r}</p></div>
+    <div className=${'md:col-span-3 text-[13px] '+(i%2?'md:col-start-7 md:order-2':'md:col-start-9')}><p className="opacity-70">${m.s.join(', ')}. ${m.g}.</p><button onClick=${()=>onBook(m.n)} className="nl pb-0.5 mt-3">Book ${m.n.split(' ')[0]}</button></div><//>`):html`<p className="opacity-70 border-t border-[#171513]/20 pt-8">No mentors match that search. Try another skill or clear the box.</p>`}</div></section>`}
+
+function Teammates(){
+ const[sk,setSk]=useState('Any'),[lv,setLv]=useState('Any'),[inv,setInv]=useState({});
+ const list=P.map((p,i)=>({p,i})).filter(({p})=>(sk==='Any'||p.s.includes(sk))&&(lv==='Any'||p.l===lv));
+ const sel='bg-transparent border-b border-white/40 py-1 outline-none text-base min-w-[170px]';
+ return html`<section id="teammates" className="bg-[#080808] text-[#F5F0EA] px-[5vw] py-[18vh]">
+  <${Reveal}><${Lbl}>02, HackMate<//><h2 className="serif text-[clamp(48px,9vw,140px)] leading-[.9]">Find your <i className="text-[#E87559]">hackathon</i><br/>team</h2><//>
+  <div className="flex flex-wrap gap-8 mt-14 text-[11px] uppercase tracking-[.15em]">
+   <label className="grid gap-1">Skill<select className=${sel} value=${sk} onChange=${e=>setSk(e.target.value)}>${['Any','React','Node','MongoDB','Python','ML','UI Design'].map(o=>html`<option key=${o}>${o}</option>`)}</select></label>
+   <label className="grid gap-1">Experience<select className=${sel} value=${lv} onChange=${e=>setLv(e.target.value)}>${['Any','Beginner','Intermediate','Advanced'].map(o=>html`<option key=${o}>${o}</option>`)}</select></label></div>
+  <div className="grid md:grid-cols-2 gap-x-[8vw] gap-y-14 mt-14" aria-live="polite">${list.length?list.map(({p,i},k)=>html`<${Reveal} key=${p.n} className=${'group flex gap-6 items-end '+(k%2?'md:mt-24':'')}>
+   <${Art} m=${p} cls="w-[28%] shrink-0 aspect-[3/4]"/>
+   <div><h3 className="serif text-4xl leading-none">${p.n}</h3><p className="text-[11px] uppercase tracking-[.15em] mt-3 text-[#a39d93]">${p.l}. ${p.i}</p><p className="text-[13px] mt-1 text-[#a39d93]">${p.s.join(', ')}</p>
+   <button onClick=${()=>setInv({...inv,[i]:!inv[i]})} className=${'nl pb-0.5 mt-3 text-sm '+(inv[i]?'on text-[#E87559]':'')}>${inv[i]?'Invited':'Invite '+p.n.split(' ')[0]}</button></div><//>`):html`<p className="text-[#a39d93]">No teammates match those filters. Try a different skill or level.</p>`}</div></section>`}
+
+const crules={type:v=>v?'':'Choose an issue type.',loc:v=>v.trim().length<3?'Enter where the issue is.':'',desc:v=>v.trim().length<10?'Write at least 10 characters describing the problem.':''};
+function Civic(){
+ const[is,setIs]=useState([{id:'CT-101',t:'Pothole',l:'Sector 12 main road',s:2},{id:'CT-102',t:'Garbage',l:'Market lane',s:1},{id:'CT-103',t:'Broken streetlight',l:'Park Avenue',s:0}]);
+ return html`<section id="civic" className="px-[5vw] py-[18vh]">
+  <${Reveal}><${Lbl}>03, CivicTrack<//><h2 className="serif text-[clamp(48px,9vw,140px)] leading-[.9]">Report it.<br/><i className="text-[#E87559] md:ml-[10vw]">Watch it</i> get fixed</h2><//>
+  <div className="grid md:grid-cols-2 gap-[8vw] mt-16 border-t border-[#171513]/20 pt-12">
+   <${Form} btn="Report issue" rules=${crules} onOk=${v=>setIs([{id:'CT-'+(104+is.length-3),t:v.type,l:v.loc.trim(),s:0},...is])} fields=${[{k:'type',l:'Issue type',t:'select',o:['Pothole','Garbage','Broken streetlight','Water leakage','Other']},{k:'loc',l:'Location',t:'text'},{k:'desc',l:'What is the problem?',t:'area'}]}/>
+   <ul className="grid gap-8 content-start list-none p-0 m-0">${is.map((x,i)=>html`<li key=${x.id}><div className="flex items-baseline gap-3"><span className="serif text-3xl">${x.t}</span><span className="text-xs opacity-60">${x.id}</span></div><p className="text-[13px] opacity-70">${x.l}</p>
+    <div className="flex gap-1 mt-3">${stages.map((s,k)=>html`<span key=${s} className=${'flex-1 pt-2 text-[11px] border-t-[3px] '+(k<=x.s?'border-[#E87559]':'border-[#171513]/15 opacity-50')}>${s}</span>`)}</div>
+    ${x.s<2&&html`<button onClick=${()=>setIs(is.map((y,j)=>j===i?{...y,s:y.s+1}:y))} className="nl pb-0.5 mt-3 text-sm">Move to next stage (demo)</button>`}</li>`)}</ul></div></section>`}
+
+const brules={name:v=>v.trim().length<2?'Enter your full name.':'',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Enter an email like name@college.edu.',mentor:v=>v?'':'Choose a mentor.',date:v=>!v?'Pick a date.':(v<todayStr?'Pick today or a future date.':''),time:v=>v?'':'Choose a time.',goal:v=>v.trim().length<10?'Write at least 10 characters about what you need.':''};
+function Book({preset}){
+ const[bk,setBk]=useState([]);
+ return html`<section id="book" className="bg-[#080808] text-[#F5F0EA] px-[5vw] py-[18vh]">
+  <${Reveal}><${Lbl}>04, Sessions<//><h2 className="serif text-[clamp(48px,9vw,140px)] leading-[.9]">Book a <i className="text-[#E87559]">session</i></h2><//>
+  <div className="grid md:grid-cols-2 gap-[8vw] mt-16 border-t border-white/20 pt-12">
+   <${Form} dark=${true} btn="Book session" preset=${preset} rules=${brules} onOk=${v=>setBk([v,...bk])} fields=${[{k:'name',l:'Your name',t:'text'},{k:'email',l:'Email',t:'email'},{k:'mentor',l:'Mentor',t:'select',o:M.map(m=>m.n)},{k:'date',l:'Date',t:'date'},{k:'time',l:'Time',t:'select',o:['10:00 AM','12:00 PM','3:00 PM','6:00 PM']},{k:'goal',l:'What do you want help with?',t:'area'}]}/>
+   <div><h3 className="serif text-4xl mb-6">Your sessions</h3>${bk.length?html`<ul className="grid gap-6 list-none p-0 m-0">${bk.map((b,i)=>html`<li key=${i} className="border-t border-white/20 pt-4"><span className="serif text-3xl">${b.mentor}</span><p className="text-[13px] text-[#a39d93]">${new Date(b.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})} at ${b.time}. ${b.goal.trim()}</p></li>`)}</ul>`:html`<p className="text-[#a39d93]">No sessions yet. Pick a mentor and a time to book your first one.</p>`}</div></div></section>`}
+
+const PRW={High:1.5,Medium:1,Low:.75};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayL=iso(new Date());
+const plus=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)};
+const dFmt=(s,w=true)=>new Date(s+'T00:00').toLocaleDateString('en-IN',{...(w?{weekday:'short'}:{}),day:'numeric',month:'short'});
+const sc=t=>t.hrs*PRW[t.pri];
+const lvl=ts=>{const s=ts.reduce((a,t)=>a+sc(t),0);return ts.length>=3||s>=10?'High workload':ts.length>=2||s>=5?'Moderate':'Light'};
+const seedTasks=()=>[
+{id:1,title:'Programming assignment 4',subject:'Python',type:'Assignment',due:plus(todayL,2),hrs:6,pri:'High',done:false},
+{id:2,title:'Physics lab record',subject:'Physics',type:'Lab record',due:plus(todayL,2),hrs:3,pri:'Medium',done:false},
+{id:3,title:'Mathematics quiz',subject:'Mathematics',type:'Quiz',due:plus(todayL,3),hrs:2,pri:'Medium',done:false},
+{id:4,title:'Web Dev mini-project milestone',subject:'Web Development',type:'Project milestone',due:plus(todayL,3),hrs:5,pri:'High',done:false},
+{id:5,title:'Communication skills presentation',subject:'Communication',type:'Presentation',due:plus(todayL,9),hrs:3,pri:'Low',done:false}];
+const drules={dtitle:v=>v.trim().length<3?'Enter a task title.':'',dsubj:v=>v.trim().length<2?'Enter the subject.':'',dtype:v=>v?'':'Choose a task type.',ddue:v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?'':'Pick a valid due date.',dhrs:v=>{const n=parseFloat(v);return n>=.5&&n<=40?'':'Enter hours between 0.5 and 40.'},dpri:v=>v?'':'Choose a priority.'};
+function Deadlines(){
+ const[ts,setTs]=useState(()=>{try{const s=JSON.parse(localStorage.getItem('cg-deadlines'));if(Array.isArray(s))return s}catch(e){}return seedTasks()});
+ const[win,setWin]=useState(2),[q,setQ]=useState(''),[showDone,setShowDone]=useState(false),[edit,setEdit]=useState(null),[pre,setPre]=useState();
+ useEffect(()=>{try{localStorage.setItem('cg-deadlines',JSON.stringify(ts))}catch(e){}},[ts]);
+ const open=ts.filter(t=>!t.done);
+ const by={};open.forEach(t=>{(by[t.due]=by[t.due]||[]).push(t)});
+ const dates=Object.keys(by).sort();
+ const clashes=dates.filter(d=>d>=todayL&&by[d].length>=2);
+ let stretch=null;
+ if(win>0)dates.filter(d=>d>=todayL).forEach(d=>{const set=open.filter(t=>t.due>=d&&t.due<=plus(d,win));const ds=[...new Set(set.map(t=>t.due))].sort();const s=set.reduce((a,t)=>a+sc(t),0);
+  if(ds.length>1&&(set.length>=3||s>=10)&&(!stretch||s>stretch.s))stretch={from:ds[0],to:ds[ds.length-1],n:set.length,h:set.reduce((a,t)=>a+t.hrs,0),s}});
+ const tips=clashes.slice(0,3).map(d=>{const t=[...by[d]].sort((a,b)=>sc(b)-sc(a))[0];const st=plus(d,-Math.max(2,Math.ceil(t.hrs/2)));return{d,t,st:st<todayL?todayL:st}});
+ const ql=q.trim().toLowerCase();
+ const vis=ts.filter(t=>(showDone||!t.done)&&(t.title+' '+t.subject).toLowerCase().includes(ql));
+ const vd=[...new Set(vis.map(t=>t.due))].sort();
+ const upd=(id,f)=>setTs(ts.map(t=>t.id===id?{...t,...f}:t));
+ const save=v=>{const o={title:v.dtitle.trim(),subject:v.dsubj.trim(),type:v.dtype,due:v.ddue,hrs:parseFloat(v.dhrs),pri:v.dpri};
+  if(edit){upd(edit,o);setEdit(null)}else setTs([{id:Date.now(),done:false,...o},...ts])};
+ const startEdit=t=>{setEdit(t.id);setPre({dtitle:t.title,dsubj:t.subject,dtype:t.type,ddue:t.due,dhrs:String(t.hrs),dpri:t.pri});document.getElementById('deadline-form').scrollIntoView({behavior:'smooth',block:'center'})};
+ const stat=(n,l)=>html`<div><p className="serif text-5xl leading-none">${n}</p><p className="text-[11px] uppercase tracking-[.15em] mt-2 opacity-70">${l}</p></div>`;
+ const sel='bg-transparent border-b border-[#171513]/50 py-1 outline-none text-base focus:border-[#E87559]';
+ return html`<section id="deadlines" className="px-[5vw] py-[18vh]">
+  <${Reveal}><${Lbl}>05, DeadlineClash<//><h2 className="serif text-[clamp(48px,9vw,140px)] leading-[.9]">Spot the <i className="text-[#E87559]">clash</i><br className="hidden md:block"/> <span className="md:ml-[10vw]">before it hits</span></h2><//>
+  <p className="max-w-xl mt-8 text-[13px] opacity-70">Add your assignments, labs, quizzes and milestones. Dates with several deadlines are flagged, and each day gets a workload level from the number of tasks, their hours and priority. This is a planning aid only and never changes a deadline set by your instructors.</p>
+  <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-14 border-t border-[#171513]/20 pt-10" aria-live="polite">
+   ${stat(open.length,'Open tasks')}${stat(clashes.length,'Clash dates')}${stat(open.reduce((a,t)=>a+t.hrs,0)+' h','Effort pending')}${stat(ts.length-open.length,'Completed')}</div>
+  <div className="grid md:grid-cols-2 gap-[8vw] mt-16 border-t border-[#171513]/20 pt-12">
+   <div id="deadline-form"><h3 className="serif text-4xl mb-8">${edit?'Edit task':'Add a task'}</h3>
+    <${Form} btn=${edit?'Save changes':'Add task'} preset=${pre} rules=${drules} onOk=${save} fields=${[{k:'dtitle',l:'Task title',t:'text'},{k:'dsubj',l:'Subject',t:'text'},{k:'dtype',l:'Task type',t:'select',o:['Assignment','Lab record','Quiz','Presentation','Project milestone','Other']},{k:'ddue',l:'Due date',t:'date'},{k:'dhrs',l:'Estimated effort (hours)',t:'number'},{k:'dpri',l:'Priority',t:'select',o:['High','Medium','Low']}]}/>
+    ${edit&&html`<button onClick=${()=>{setEdit(null);setPre({dtitle:'',dsubj:'',dtype:'',ddue:'',dhrs:'',dpri:''})}} className="nl pb-0.5 mt-6 text-sm">Cancel edit</button>`}
+    <div className="mt-12 border-t border-[#171513]/20 pt-8"><label className="grid gap-1 text-[11px] uppercase tracking-[.15em]">Also watch deadlines within
+     <select className=${sel+' max-w-[220px] normal-case tracking-normal'} value=${win} onChange=${e=>setWin(+e.target.value)}>${[[0,'Same day only'],[1,'1 day'],[2,'2 days'],[3,'3 days'],[5,'5 days']].map(([v,l])=>html`<option key=${v} value=${v}>${l}</option>`)}</select></label>
+     <p className="text-[12px] opacity-60 mt-4 max-w-sm">Workload: 2 or more tasks on a date is Moderate, 3 or more tasks or a weighted score of 10 or more is High. Score is hours multiplied by priority (High 1.5, Medium 1, Low 0.75).</p></div></div>
+   <div>
+    ${stretch&&html`<div className="border border-[#E87559] p-5 mb-8"><p className="text-[11px] uppercase tracking-[.15em] text-[#E87559]">Busy stretch</p><p className="serif text-3xl mt-1">${dFmt(stretch.from,false)} to ${dFmt(stretch.to,false)}</p><p className="text-[13px] opacity-70">${stretch.n} tasks, ${stretch.h} hours of work within ${win} day${win>1?'s':''} of each other.</p></div>`}
+    ${tips.length>0&&html`<div className="mb-8"><p className="text-[11px] uppercase tracking-[.15em] opacity-70 mb-3">Plan ahead</p><ul className="grid gap-2 list-none p-0 m-0 text-[13px]">${tips.map(x=>html`<li key=${x.d}>Start <b className="font-medium">${x.t.title}</b> by ${dFmt(x.st)}; ${by[x.d].length} tasks fall due on ${dFmt(x.d)}.</li>`)}</ul></div>`}
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm mb-8">
+     <input value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search title or subject" aria-label="Search tasks" className="bg-transparent border-b border-[#171513]/50 py-1 outline-none min-w-[200px] focus:border-[#E87559]"/>
+     <button aria-pressed=${showDone} onClick=${()=>setShowDone(!showDone)} className=${'nl pb-0.5 '+(showDone?'on':'opacity-60')}>Show completed</button></div>
+    <div aria-live="polite">${vd.length?vd.map(d=>{const g=vis.filter(t=>t.due===d),op=by[d]||[],over=d<todayL&&op.length>0,L=over?'Overdue':op.length?lvl(op):'Done',hot=!over&&op.length>=2;
+     return html`<div key=${d} className="border-t border-[#171513]/20 py-6"><div className="flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="serif text-3xl">${dFmt(d)}</span>
+      <span className=${'text-[11px] uppercase tracking-[.15em] px-2 py-0.5 '+(L==='High workload'||over?'bg-[#E87559] text-white':hot?'border border-[#E87559] text-[#E87559]':'border border-[#171513]/30 opacity-70')}>${hot&&L!=='High workload'?'Collision, '+L:L==='High workload'?'Collision, High workload':L}</span>
+      ${op.length>0&&html`<span className="text-xs opacity-60">${op.length} open, ${op.reduce((a,t)=>a+t.hrs,0)} h</span>`}</div>
+      <ul className="grid gap-3 mt-4 list-none p-0 m-0">${g.map(t=>html`<li key=${t.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1"><label className="flex items-baseline gap-3 cursor-pointer"><input type="checkbox" checked=${t.done} onChange=${()=>upd(t.id,{done:!t.done})} className="accent-[#E87559]" aria-label=${'Mark '+t.title+' complete'}/><span className=${t.done?'line-through opacity-50':''}>${t.title}</span></label>
+       <span className="text-xs opacity-60">${t.subject}, ${t.type}, ${t.hrs} h, ${t.pri} priority</span>
+       <span className="ml-auto flex gap-4 text-xs"><button onClick=${()=>startEdit(t)} className="nl pb-0.5">Edit</button><button onClick=${()=>{setTs(ts.filter(x=>x.id!==t.id));if(edit===t.id)setEdit(null)}} className="nl pb-0.5">Remove</button></span></li>`)}</ul></div>`}):html`<p className="opacity-70 border-t border-[#171513]/20 pt-8">${ts.length?'No tasks match. Clear the search or show completed tasks.':'No tasks yet. Add your first deadline.'}</p>`}</div>
+   </div></div></section>`}
+
+const RF=[{k:'att',l:'Attendance',u:'%',min:0,max:100,step:1},{k:'gpa',l:'Previous semester GPA',u:'',min:0,max:10,step:.1},{k:'asg',l:'Assignment submission rate',u:'%',min:0,max:100,step:1},{k:'quiz',l:'Average quiz score',u:' / 100',min:0,max:100,step:1},{k:'hrs',l:'Study hours per week',u:' h',min:0,max:30,step:1}];
+const rcalc=v=>{const s=(t,x)=>Math.max(0,t-x)/t;return[
+{k:'att',n:'Attendance',m:25,p:s(85,v.att)*25,tip:'Aim for 85% attendance or more, and ask a teacher for the notes you missed.'},
+{k:'gpa',n:'Previous GPA',m:25,p:s(7.5,v.gpa)*25,tip:'Book a remedial session for the subjects that pulled your GPA down.'},
+{k:'asg',n:'Assignment submission',m:20,p:s(90,v.asg)*20,tip:'Submit every assignment on time; partial work still earns marks.'},
+{k:'quiz',n:'Quiz scores',m:15,p:s(70,v.quiz)*15,tip:'Revise past quizzes each week and form a small study group.'},
+{k:'hrs',n:'Study hours',m:10,p:s(10,v.hrs)*10,tip:'Block a fixed daily study slot and build towards 10 hours a week.'},
+{k:'men',n:'No mentoring',m:3,p:v.men?0:3,tip:'Meet a mentor; the Mentors section above is a good place to start.'},
+{k:'net',n:'No home internet',m:2,p:v.net?0:2,tip:'Use the library or a computer lab for reliable internet access.'}]};
+const rlevel=t=>t<20?'Low':t<40?'Medium':'High';
+function Risk(){
+ const[v,setV]=useState({att:72,gpa:6.8,asg:65,quiz:48,hrs:6,men:false,net:true}),[bl,setBl]=useState(null);
+ const f=rcalc(v),total=f.reduce((a,x)=>a+x.p,0),L=rlevel(total),drv=[...f].filter(x=>x.p>.5).sort((a,b)=>b.p-a.p),
+  recs=drv.filter(x=>x.p>=2).slice(0,3),dl=bl?total-bl.total:0;
+ return html`<section id="risk" className="bg-[#080808] text-[#F5F0EA] px-[5vw] py-[18vh]">
+  <${Reveal}><${Lbl}>06, RiskRadar<//><h2 className="serif text-[clamp(48px,9vw,140px)] leading-[.9]">Catch the <i className="text-[#E87559]">risk</i><br/><span className="md:ml-[10vw]">while it is small</span></h2><//>
+  <p className="max-w-xl mt-8 text-[13px] text-[#a39d93]">An early-warning check for academic risk. Move the sliders to see the risk level, what is driving it and what to do next. Set a baseline, then change a value to run a what-if comparison.</p>
+  <div className="grid md:grid-cols-2 gap-[8vw] mt-16 border-t border-white/20 pt-12">
+   <div className="grid gap-7 content-start">
+    ${RF.map(r=>html`<label key=${r.k} className="grid gap-2 text-[11px] uppercase tracking-[.15em]"><span className="flex justify-between"><span>${r.l}</span><span className="text-[#E87559]">${v[r.k]}${r.u}</span></span>
+     <input type="range" min=${r.min} max=${r.max} step=${r.step} value=${v[r.k]} onChange=${e=>setV({...v,[r.k]:+e.target.value})} className="w-full accent-[#E87559]"/></label>`)}
+    <div className="flex flex-wrap gap-x-10 gap-y-3 text-sm">${[['men','Takes part in mentoring'],['net','Has internet at home']].map(([k,l])=>html`<label key=${k} className="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked=${v[k]} onChange=${()=>setV({...v,[k]:!v[k]})} className="accent-[#E87559]"/>${l}</label>`)}</div>
+   </div>
+   <div aria-live="polite">
+    <p className="text-[11px] uppercase tracking-[.15em] text-[#a39d93]">Academic risk</p>
+    <p className="serif text-[clamp(64px,9vw,128px)] leading-none mt-2"><i className=${L==='Low'?'':'text-[#E87559]'}>${L}</i></p>
+    <p className="text-[13px] text-[#a39d93] mt-2">Risk score ${Math.round(total)} out of 100${bl?html`, ${Math.abs(dl)<.5?'same as':Math.round(Math.abs(dl))+(dl<0?' points lower than':' points higher than')} the baseline (${bl.L}, ${Math.round(bl.total)})`:''}.</p>
+    <div className="flex gap-6 mt-4 text-sm"><button onClick=${()=>setBl({total,L})} className="nl pb-0.5">Set as baseline</button>${bl&&html`<button onClick=${()=>setBl(null)} className="nl pb-0.5">Clear baseline</button>`}</div>
+    <p className="text-[11px] uppercase tracking-[.15em] text-[#a39d93] mt-10 mb-4">What is driving it</p>
+    ${drv.length?html`<ul className="grid gap-3 list-none p-0 m-0">${drv.slice(0,4).map(x=>html`<li key=${x.k}><div className="flex justify-between text-[13px]"><span>${x.n}</span><span className="text-[#a39d93]">+${x.p.toFixed(1)} points</span></div><div className="h-[3px] bg-white/15 mt-1"><div className="h-full bg-[#E87559] transition-all duration-500" style=${{width:Math.min(100,x.p/25*100)+'%'}}></div></div></li>`)}</ul>`:html`<p className="text-[13px] text-[#a39d93]">Nothing is adding to the risk score.</p>`}
+    <p className="text-[11px] uppercase tracking-[.15em] text-[#a39d93] mt-10 mb-4">Suggested next steps</p>
+    ${recs.length?html`<ul className="grid gap-2 list-none p-0 m-0 text-[13px]">${recs.map(x=>html`<li key=${x.k}>${x.tip}</li>`)}</ul>`:html`<p className="text-[13px] text-[#a39d93]">No action needed. Keep up the current habits.</p>`}
+   </div></div>
+  <div className="grid md:grid-cols-3 gap-8 mt-16 border-t border-white/20 pt-8 text-[13px] text-[#a39d93]">
+   <p><b className="font-medium text-[#F5F0EA]">About this demo.</b> The score uses fixed, transparent weights so it runs in the browser. It is an illustration, not a trained model, and should never be used to judge a real student.</p>
+   <p><b className="font-medium text-[#F5F0EA]">The full project.</b> A Python system that compares Logistic Regression, Random Forest and XGBoost on a student dataset, explains predictions with feature importance or SHAP, and serves a Flask or Streamlit dashboard.</p>
+   <p><b className="font-medium text-[#F5F0EA]">How it is judged.</b> Precision, recall, F1-score, a confusion matrix and ROC-AUC, since high-risk students are a small group and accuracy alone would mislead.</p></div></section>`}
+
+function App(){
+ const[pre,setPre]=useState();
+ const book=n=>{setPre({mentor:n});document.getElementById('book').scrollIntoView({behavior:'smooth'})};
+ return html`<${Nav}/><main><${Hero}/><${About}/><${Mentors} onBook=${book}/><${Teammates}/><${Civic}/><${Book} preset=${pre}/><${Deadlines}/><${Risk}/></main>
+ <footer className="bg-[#080808] text-[#F5F0EA] px-[5vw] pb-10 border-t border-white/15"><p className="serif text-[clamp(60px,15vw,240px)] leading-none pt-10">Common <i className="text-[#E87559]">Ground</i></p><div className="flex justify-between text-xs text-[#a39d93] mt-6"><span>A Web Development mini-project</span><span>React · Tailwind CSS</span></div></footer>`}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
